@@ -1,0 +1,21 @@
+FUNCTION FR4_VoteCounting()
+  // Automatik jalan lepas voting period tamat / bila admin tekan "Count"
+
+  IF votingPeriod == STILL OPEN THEN
+    DISPLAY "Voting still in progress. Counting not allowed yet."
+    RETURN
+  END IF
+
+  SET voteCount = EMPTY list
+
+  FOR EACH candidate IN Database_Candidate
+    count = COUNT votes WHERE candidateID == candidate.id IN Database_Vote
+    ADD (candidate.name, count) TO voteCount
+  END FOR
+
+  SORT voteCount BY count DESCENDING
+  SAVE voteCount TO Database_Result
+
+  DISPLAY "Vote counting completed"
+  RETURN voteCount
+END FUNCTION
