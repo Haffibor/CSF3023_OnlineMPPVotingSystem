@@ -1,0 +1,34 @@
+FUNCTION FR2_CandidateManagement(adminAction)
+  INPUT adminID, adminPassword
+  VERIFY admin login
+
+  IF admin NOT authorized THEN
+    DISPLAY "Access denied. Admin only."
+    RETURN
+  END IF
+
+  DISPLAY menu: [Add, Update, Delete, View Candidate]
+
+  IF adminAction == "Add" THEN
+    INPUT candidateName, studentID, faculty, manifesto, photo
+    IF candidate already EXISTS THEN
+      DISPLAY "Candidate already exists"
+    ELSE
+      SAVE new candidate TO Database_Candidate
+      DISPLAY "Candidate added successfully"
+    END IF
+
+  ELSE IF adminAction == "Update" THEN
+    SEARCH candidateID IN Database_Candidate
+    UPDATE candidate details
+    DISPLAY "Candidate updated successfully"
+
+  ELSE IF adminAction == "Delete" THEN
+    SEARCH candidateID IN Database_Candidate
+    DELETE candidate FROM Database_Candidate
+    DISPLAY "Candidate deleted successfully"
+
+  ELSE IF adminAction == "View" THEN
+    DISPLAY all candidates FROM Database_Candidate
+  END IF
+END FUNCTION
