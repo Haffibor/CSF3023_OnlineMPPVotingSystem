@@ -1,0 +1,21 @@
+FUNCTION FR5_ResultDisplay()
+  IF votingPeriod == STILL OPEN THEN
+    DISPLAY "Results will be published after voting ends."
+    RETURN
+  END IF
+
+  result = GET result FROM Database_Result
+
+  IF result == EMPTY THEN
+    CALL FR4_VoteCounting()
+  END IF
+
+  DISPLAY "=== MPP Election Result ==="
+  FOR EACH entry IN result
+    DISPLAY entry.candidateName + " : " + entry.count + " votes"
+  END FOR
+
+  winner = result[0] // paling banyak undi
+  DISPLAY "Winner: " + winner.candidateName
+
+END FUNCTION
