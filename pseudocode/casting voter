@@ -1,0 +1,30 @@
+FUNCTION FR3_CastingVote(voter)
+  DISPLAY list of candidates FROM Database_Candidate
+
+  INPUT selectedCandidateID
+
+  IF selectedCandidateID == EMPTY THEN
+    DISPLAY "Please select a candidate"
+    RETURN
+  END IF
+
+  DISPLAY "Confirm vote for: " + selectedCandidate.name + " ? [Yes / No]"
+  INPUT confirmation
+
+  IF confirmation == "No" THEN
+    DISPLAY "Vote cancelled"
+    RETURN
+  END IF
+
+  IF voter.hasVoted == TRUE THEN
+    DISPLAY "You have already voted. Double voting not allowed."
+    RETURN
+  END IF
+
+  // Simpan undi
+  SAVE vote(voterID, selectedCandidateID, timestamp) TO Database_Vote
+  SET voter.hasVoted = TRUE
+  UPDATE Database_Student
+
+  DISPLAY "Your vote has been submitted successfully. Thank you!"
+END FUNCTION
