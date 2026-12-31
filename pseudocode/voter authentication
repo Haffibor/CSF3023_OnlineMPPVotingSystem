@@ -1,0 +1,37 @@
+
+FUNCTION FR1_VoterAuthentication()
+  INPUT studentID, password
+
+  IF studentID == EMPTY OR password == EMPTY THEN
+    DISPLAY "Please enter Student ID and password"
+    RETURN FALSE
+  END IF
+
+  student = SEARCH studentID IN Database_Student
+
+  IF student NOT FOUND THEN
+    DISPLAY "Student ID not found"
+    RETURN FALSE
+  END IF
+
+  IF password != student.password THEN
+    DISPLAY "Incorrect password"
+    RETURN FALSE
+  END IF
+
+  IF student.hasVoted == TRUE THEN
+    DISPLAY "You have already voted"
+    RETURN FALSE
+  END IF
+
+  IF student.isEligible == FALSE THEN
+    DISPLAY "You are not eligible to vote"
+    RETURN FALSE
+  END IF
+
+  // Login berjaya
+  SET currentUser = student
+  DISPLAY "Login successful. Welcome, " + student.name
+  CALL FR3_CastingVote(currentUser)
+  RETURN TRUE
+END FUNCTION
